@@ -87,7 +87,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.c
 const zw=document.getElementById('zw'),zt=document.getElementById('zt');
 let cur=0,target=0;const lines=document.querySelectorAll('.zline');addEventListener('scroll',()=>{const r=zw.getBoundingClientRect();target=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(innerHeight*.85)))},{passive:true});(function smooth(){cur+=(target-cur)*.07;zt.style.transform='scale('+(1+cur*.18)+')';lines.forEach((l,i)=>{const p=Math.min(1,Math.max(0,cur*3.2-i*.75));l.style.opacity=p;l.style.transform='translateY('+((1-p)*34)+'px) scale('+(.94+p*.06)+')'});requestAnimationFrame(smooth)})();
 const akun=document.getElementById('akun'),hari=document.getElementById('hari');
-function calc(){document.getElementById('ao').textContent=akun.value;document.getElementById('ho').textContent=hari.value;document.getElementById('total').textContent=akun.value*hari.value*30}
+function calc(){document.getElementById('ao').textContent=akun.value;document.getElementById('ho').textContent=hari.value;const t=akun.value*hari.value*20;document.getElementById('total').textContent=t;const v=t/600*1050;document.getElementById('views').textContent=v>=1000?(v/1000).toLocaleString('id-ID',{maximumFractionDigits:2})+' juta':Math.round(v)+' ribu'}
 akun.oninput=calc;hari.oninput=calc;calc();
 const c=document.getElementById('net'),x=c.getContext('2d');let W,H,nodes=[],drag=null;
 function size(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=340*devicePixelRatio;nodes=Array.from({length:26},(_,i)=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:(i?3:9)*devicePixelRatio,hub:!i}));nodes[0].x=W/2;nodes[0].y=H/2}
